@@ -1,0 +1,75 @@
+<section x-data="homePage" class="page home-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">My Way · Story Seven</p>
+      <h2>Check the task board in a real browser.</h2>
+    </div>
+    <a class="button button--primary" href="#/tasks">Open the task board <span>→</span></a>
+  </div>
+
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <p class="eyebrow">The premise</p>
+      <h3>The application code does not change.</h3>
+      <p>
+        Story Seven keeps the Story Two application as it is and adds a test suite next to it: browser tests with a mocked task API, and one end-to-end test against the real backend.
+      </p>
+      <div class="hero-card__actions">
+        <button class="button button--secondary" type="button" @click="onBtnToggleArchitecture()">
+          <span x-text="showArchitecture ? 'Hide architecture' : 'Show architecture'"></span>
+        </button>
+        <span class="hero-card__note">The tests live in story-07/test and run in the official Playwright image.</span>
+      </div>
+    </div>
+    <div class="hero-card__number" aria-hidden="true">07</div>
+  </section>
+
+  <section class="metric-grid" aria-label="Story Seven scope">
+    <article class="metric-card">
+      <span class="metric-card__value">0</span>
+      <span class="metric-card__label">Lines of application logic changed since Story Two; only the story texts differ</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">7</span>
+      <span class="metric-card__label">Spec files: logic, UI, races, errors, resources, layout, and one end-to-end flow</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">1</span>
+      <span class="metric-card__label">Test dependency: @playwright/test 1.62.0, pinned to an exact version</span>
+    </article>
+  </section>
+
+  <section class="architecture-panel" x-show="showArchitecture" x-cloak x-transition>
+    <div class="architecture-panel__header">
+      <div>
+        <p class="eyebrow">Architecture now</p>
+        <h3>Two ways into the same application.</h3>
+      </div>
+      <span class="architecture-panel__badge">Tests</span>
+    </div>
+    <div class="architecture-flow">
+      <article><span>01</span><strong>Playwright</strong><p>Runs Chromium inside the official Playwright image. The only test dependency, pinned to an exact version.</p></article>
+      <article><span>02</span><strong>Browser tests</strong><p>A small static server serves this story. page.route answers /api/v1/tasks, so every case is fast and repeatable.</p></article>
+      <article><span>03</span><strong>Direct module checks</strong><p>Filtering, sorting, parsing, the requester, and the Tasks page object are imported into the page and called directly, without a mock DOM.</p></article>
+      <article><span>04</span><strong>End-to-end test</strong><p>One flow through nginx, the Node.js API, and PostgreSQL: create, complete, edit, and delete a task. Run locally.</p></article>
+    </div>
+  </section>
+
+  <section class="story-roadmap">
+    <div class="story-roadmap__intro">
+      <p class="eyebrow">The sequence</p>
+      <h3>Each next story adds one boundary.</h3>
+      <p>Story Seven keeps the Story Two application unchanged and adds the tests that check it.</p>
+    </div>
+    <ol class="roadmap-list">
+      <li class="roadmap-list__item"><span>01</span><div><strong><a href="/stories/story-01/#/home">Static application</a></strong><p>Navigation, page modules, hard-coded task data.</p></div></li>
+      <li class="roadmap-list__item"><span>02</span><div><strong><a href="/stories/story-02/#/home">Backend and persistence</a></strong><p>Replace browser-only task state with an API.</p></div></li>
+      <li class="roadmap-list__item"><span>03</span><div><strong><a href="https://my-way.company/blog/blog-03.html" target="_blank" rel="noopener">Backend internals</a></strong><p>Article only: four dependencies and the app-core split.</p></div></li>
+      <li class="roadmap-list__item"><span>04</span><div><strong><a href="/stories/story-04/#/home">Sign-in and private tasks</a></strong><p>A Keycloak session at nginx and a private API for each user.</p></div></li>
+      <li class="roadmap-list__item"><span>05</span><div><strong><a href="https://my-way.company/blog/blog-05.html" target="_blank" rel="noopener">Backend for frontend</a></strong><p>Article only: a cookie for the browser, a cache for Keycloak.</p></div></li>
+      <li class="roadmap-list__item"><span>06</span><div><strong><a href="https://my-way.company/blog/blog-06.html" target="_blank" rel="noopener">The session layer in njs</a></strong><p>Article and the nginx and njs configuration behind Story Four.</p></div></li>
+      <li class="roadmap-list__item roadmap-list__item--current"><span>07</span><div><strong>Browser and end-to-end tests</strong><p>Check the behaviour in a real browser, with a mocked and with a real API.</p></div><em>Current</em></li>
+    </ol>
+  </section>
+</section>
+

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="My Way Example">
+    <title>my way example</title>
+    <style>
+      @font-face {
+        font-family: "Sora";
+        src: url("./assets/Sora-VariableFont_wght.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 100 800;
+        font-display: swap;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Sora", Arial, sans-serif;
+      }
+
+      main {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: hidden;
+        padding: clamp(2rem, 8vw, 8rem);
+        /* Boje hero zaglavlja s my-way.company: svijetli krug iza ilustracije, prema rubovima kraljevsko plava i navy. */
+        background:
+          radial-gradient(
+            ellipse 52% 80% at 64% 46%,
+            #edfcff,
+            #b4e6ff 35%,
+            #6bbaff 62%,
+            rgba(52, 94, 188, 0.7) 82%,
+            transparent
+          ),
+          linear-gradient(90deg, #090d29, #182766 45%, #345ebc);
+        isolation: isolate;
+      }
+
+      /* Zatamnjenje samo iza naslova (dolje lijevo). */
+      main::after {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(
+          ellipse 65% 75% at 0% 100%,
+          rgba(9, 13, 41, 0.92),
+          rgba(16, 37, 110, 0.75) 45%,
+          rgba(16, 37, 110, 0)
+        );
+        content: "";
+        pointer-events: none;
+      }
+
+      .illustration {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        /* Bijela podloga PNG-a stapa se s pozadinom. */
+        mix-blend-mode: multiply;
+      }
+
+      h1 {
+        position: relative;
+        max-width: 10ch;
+        margin: 0;
+        color: #fff;
+        font-size: clamp(3.5rem, 9.5vw, 10rem);
+        font-weight: 680;
+        letter-spacing: -0.078em;
+        line-height: 0.9;
+        text-shadow: 0 2px 28px rgba(9, 13, 41, 0.6);
+      }
+
+      @media (max-width: 600px) {
+        main {
+          padding: 2rem 1.5rem 3rem;
+        }
+
+        main::after {
+          background: linear-gradient(
+            0deg,
+            rgba(9, 13, 41, 0.94),
+            rgba(16, 37, 110, 0.7) 30%,
+            rgba(16, 37, 110, 0) 55%
+          );
+        }
+
+        .illustration {
+          object-position: 56% center;
+        }
+
+        h1 {
+          font-size: clamp(3.2rem, 13vw, 5.5rem);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="illustration" src="./assets/curiosity-blue-arches.png" width="1774" height="887" alt="" fetchpriority="high">
+      <h1>my way <br>example</h1>
+    </main>
+  </body>
+</html>
+

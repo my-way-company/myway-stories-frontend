@@ -1,0 +1,140 @@
+<section x-data="tasksPage" class="page tasks-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Story One · Local state</p>
+      <h2>A task board without pretending it is a task system.</h2>
+    </div>
+    <span class="session-badge">Changes live only in this browser tab</span>
+  </div>
+
+  <section class="task-summary" aria-label="Task summary">
+    <article>
+      <span x-text="activeCount"></span>
+      <p>Active tasks</p>
+    </article>
+    <article>
+      <span x-text="completedCount"></span>
+      <p>Completed tasks</p>
+    </article>
+    <article>
+      <span x-text="data.length"></span>
+      <p>Hard-coded records</p>
+    </article>
+  </section>
+
+  <section class="task-toolbar" aria-label="Task filters">
+    <div class="task-toolbar__controls">
+      <div class="filter-list" role="group" aria-label="Filter tasks">
+        <button class="filter-button" type="button" :class="{ 'filter-button--active': activeFilter === 'all' }" :aria-pressed="activeFilter === 'all'" @click="onBtnSetFilter('all')">
+          All tasks
+        </button>
+        <button class="filter-button" type="button" :class="{ 'filter-button--active': activeFilter === 'active' }" :aria-pressed="activeFilter === 'active'" @click="onBtnSetFilter('active')">
+          Active
+        </button>
+        <button class="filter-button" type="button" :class="{ 'filter-button--active': activeFilter === 'completed' }" :aria-pressed="activeFilter === 'completed'" @click="onBtnSetFilter('completed')">
+          Completed
+        </button>
+      </div>
+      <div class="view-list" role="group" aria-label="Task view">
+        <button class="view-button" type="button" :class="{ 'view-button--active': viewMode === 'cards' }" :aria-pressed="viewMode === 'cards'" @click="onBtnSetViewMode('cards')">
+          Cards
+        </button>
+        <button class="view-button" type="button" :class="{ 'view-button--active': viewMode === 'table' }" :aria-pressed="viewMode === 'table'" @click="onBtnSetViewMode('table')">
+          Table
+        </button>
+      </div>
+    </div>
+    <label class="search-field">
+      <span class="sr-only">Search tasks</span>
+      <input type="search" x-model.trim="filterQueryValue" @input="onInputSearch()" placeholder="Title, area, or next step" autocomplete="off">
+      <button class="search-field__clear" type="button" x-show="filterQueryValue" x-cloak aria-label="Clear task search" @click="onBtnClearSearch()">Clear</button>
+    </label>
+    <p x-text="filterDescription"></p>
+  </section>
+
+  <section class="task-list" x-show="viewMode === 'cards'" aria-label="Task cards">
+    <template x-for="task in dataFiltered" :key="task.id">
+      <article class="task-card" :class="{ 'task-card--completed': task.completed }">
+        <div class="task-card__topline">
+          <span class="task-card__area" :class="`task-card__area--${task.areaTone}`" x-effect="renderHighlight($el, filterQueryValue, task.area)"></span>
+          <span class="task-card__status" :class="{ 'task-card__status--completed': task.completed }" x-text="taskStatusLabel(task)"></span>
+        </div>
+        <h3 x-effect="renderHighlight($el, filterQueryValue, task.title)"></h3>
+        <p x-effect="renderHighlight($el, filterQueryValue, task.description)"></p>
+        <footer class="task-card__footer">
+          <span x-effect="renderHighlight($el, filterQueryValue, task.nextStep)"></span>
+          <button class="task-card__action" type="button" @click="onBtnToggleTask(task.id)">
+            <span x-text="task.completed ? 'Reopen' : 'Mark complete'"></span>
+          </button>
+        </footer>
+      </article>
+    </template>
+  </section>
+
+  <div class="task-table-wrap" :class="{ 'task-table-wrap--paginated': dataFiltered.length > 0 }" x-show="viewMode === 'table'" x-cloak>
+    <table class="task-table">
+      <caption class="sr-only">
+        Hard-coded story tasks
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" :aria-sort="sortAriaSort('title')">
+            <button class="task-table__sort" type="button" @click="onBtnChangeSortDirection('title')" :aria-label="sortAriaLabel('title', 'task')">
+              Task <span aria-hidden="true" x-text="sortColumnIcon('title')"></span>
+            </button>
+          </th>
+          <th scope="col" :aria-sort="sortAriaSort('area')">
+            <button class="task-table__sort" type="button" @click="onBtnChangeSortDirection('area')" :aria-label="sortAriaLabel('area', 'area')">
+              Area <span aria-hidden="true" x-text="sortColumnIcon('area')"></span>
+            </button>
+          </th>
+          <th scope="col" :aria-sort="sortAriaSort('nextStep')">
+            <button class="task-table__sort" type="button" @click="onBtnChangeSortDirection('nextStep')" :aria-label="sortAriaLabel('nextStep', 'next boundary')">
+              Next boundary <span aria-hidden="true" x-text="sortColumnIcon('nextStep')"></span>
+            </button>
+          </th>
+          <th scope="col" :aria-sort="sortAriaSort('completed')">
+            <button class="task-table__sort" type="button" @click="onBtnChangeSortDirection('completed')" :aria-label="sortAriaLabel('completed', 'status')">
+              Status <span aria-hidden="true" x-text="sortColumnIcon('completed')"></span>
+            </button>
+          </th>
+          <th scope="col"><span class="sr-only">Action</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <template x-for="task in dataFilteredSortedPaginated" :key="task.id">
+          <tr>
+            <td>
+              <strong x-effect="renderHighlight($el, filterQueryValue, task.title)"></strong><span x-effect="renderHighlight($el, filterQueryValue, task.description)"></span>
+            </td>
+            <td><span class="task-card__area" :class="`task-card__area--${task.areaTone}`" x-effect="renderHighlight($el, filterQueryValue, task.area)"></span></td>
+            <td x-effect="renderHighlight($el, filterQueryValue, task.nextStep)"></td>
+            <td><span class="task-card__status" :class="{ 'task-card__status--completed': task.completed }" x-text="taskStatusLabel(task)"></span></td>
+            <td><button class="task-card__action" type="button" @click="onBtnToggleTask(task.id)" x-text="task.completed ? 'Reopen' : 'Complete'"></button></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="table-pagination" x-show="viewMode === 'table' && dataFiltered.length > 0" x-cloak aria-label="Table pagination">
+    <div class="table-pagination__summary">Showing <strong x-text="dataFilteredSortedPaginated.length"></strong> of <strong x-text="dataFilteredSorted.length"></strong> tasks</div>
+    <div class="table-pagination__controls">
+      <button class="pagination-button" type="button" aria-label="Previous page" @click="onBtnPaginatePrevPage()" :disabled="pagination.page === 1">‹</button>
+      <span>Page <strong x-text="pagination.page"></strong> / <strong x-text="paginationTotalPages"></strong></span>
+      <button class="pagination-button" type="button" aria-label="Next page" @click="onBtnPaginateNextPage()" :disabled="pagination.page === paginationTotalPages">›</button>
+    </div>
+  </section>
+
+  <section class="empty-state" x-show="dataFiltered.length === 0" x-cloak>
+    <p>No hard-coded tasks match the current filters.</p>
+    <button class="button button--secondary" type="button" @click="onBtnResetFilters()">Reset filters</button>
+  </section>
+
+  <aside class="local-state-note">
+    <strong>Intentional limit:</strong>
+    Completing a task proves Alpine state changes and nothing more. Refreshing the page restores the original hard-coded data. Story Two will replace this boundary with an API and
+    persistence.
+  </aside>
+</section>
+

@@ -1,0 +1,69 @@
+<section x-data="homePage" class="page home-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">My Way · Story One</p>
+      <h2>Start with the smallest useful system.</h2>
+    </div>
+    <a class="button button--primary" href="#/tasks">Open the task board <span>→</span></a>
+  </div>
+
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <p class="eyebrow">The premise</p>
+      <h3>A public application can show decisions before it has a backend.</h3>
+      <p>
+        Story One is intentionally static. It establishes page boundaries, client-side state, navigation, and a visual language without pretending that browser memory is a data layer.
+      </p>
+      <div class="hero-card__actions">
+        <button class="button button--secondary" type="button" @click="onBtnToggleArchitecture()">
+          <span x-text="showArchitecture ? 'Hide architecture' : 'Show architecture'"></span>
+        </button>
+        <span class="hero-card__note">No API request is made by either page.</span>
+      </div>
+    </div>
+    <div class="hero-card__number" aria-hidden="true">01</div>
+  </section>
+
+  <section class="metric-grid" aria-label="Story One scope">
+    <article class="metric-card">
+      <span class="metric-card__value">≈ 44 KB</span>
+      <span class="metric-card__label">Application JavaScript for 2 feature pages, without comments or Alpine.js</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">0</span>
+      <span class="metric-card__label">Backend endpoints</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">1</span>
+      <span class="metric-card__label">Vendored UI dependency: Alpine.js 3.16.3, ≈ 78 KB</span>
+    </article>
+  </section>
+
+  <section class="architecture-panel" x-show="showArchitecture" x-cloak x-transition>
+    <div class="architecture-panel__header">
+      <div>
+        <p class="eyebrow">Architecture now</p>
+        <h3>Four layers, one direction: each layer only depends on the one below it.</h3>
+      </div>
+      <span class="architecture-panel__badge">Static only</span>
+    </div>
+    <div class="architecture-flow">
+      <article><span>01</span><strong>index.html + bootstrap.js</strong><p>Static shell with a fallback panel. bootstrap.js is the only module that reads the real window and document, and it loads the application within 15 seconds or shows an error.</p></article>
+      <article><span>02</span><strong>app.js</strong><p>Composition root. Passes window, document, and fetch to the shell, registers the Alpine components and the toast store, then starts Alpine.</p></article>
+      <article><span>03</span><strong>base.js + router.js</strong><p>Shell state and hash routing. Each navigation fetches the page HTML, imports its module, mounts it, and destroys the previous page.</p></article>
+      <article><span>04</span><strong>pages + data-state.js</strong><p>Page factories with local state. Tasks are hard-coded; getters derive the filtered, sorted, and paged lists.</p></article>
+    </div>
+  </section>
+
+  <section class="story-roadmap">
+    <div class="story-roadmap__intro">
+      <p class="eyebrow">The sequence</p>
+      <h3>Each next story adds one boundary.</h3>
+      <p>This is the first story in the series. It stays honest about what it is, so the next story has a clear before-and-after.</p>
+    </div>
+    <ol class="roadmap-list">
+      <li class="roadmap-list__item roadmap-list__item--current"><span>01</span><div><strong>Static application</strong><p>Navigation, page modules, hard-coded task data.</p></div><em>Current</em></li>
+    </ol>
+  </section>
+</section>
+

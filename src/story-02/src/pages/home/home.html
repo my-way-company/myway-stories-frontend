@@ -1,0 +1,70 @@
+<section x-data="homePage" class="page home-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">My Way · Story Two</p>
+      <h2>Move the task list behind an API.</h2>
+    </div>
+    <a class="button button--primary" href="#/tasks">Open the task board <span>→</span></a>
+  </div>
+
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <p class="eyebrow">The premise</p>
+      <h3>The browser is no longer the source of truth.</h3>
+      <p>
+        Story Two keeps the Story One shell and task view, but reads and changes tasks through a backend API, so a refresh keeps your data.
+      </p>
+      <div class="hero-card__actions">
+        <button class="button button--secondary" type="button" @click="onBtnToggleArchitecture()">
+          <span x-text="showArchitecture ? 'Hide architecture' : 'Show architecture'"></span>
+        </button>
+        <span class="hero-card__note">Task changes go through the same-origin /api/v1/tasks.</span>
+      </div>
+    </div>
+    <div class="hero-card__number" aria-hidden="true">02</div>
+  </section>
+
+  <section class="metric-grid" aria-label="Story Two scope">
+    <article class="metric-card">
+      <span class="metric-card__value">≈ 74 KB</span>
+      <span class="metric-card__label">Application JavaScript for 2 feature pages, without comments or Alpine.js</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">4</span>
+      <span class="metric-card__label">Task API operations</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">1</span>
+      <span class="metric-card__label">Vendored UI dependency: Alpine.js 3.16.3, ≈ 78 KB</span>
+    </article>
+  </section>
+
+  <section class="architecture-panel" x-show="showArchitecture" x-cloak x-transition>
+    <div class="architecture-panel__header">
+      <div>
+        <p class="eyebrow">Architecture now</p>
+        <h3>From the browser to the database: four parts on one origin.</h3>
+      </div>
+      <span class="architecture-panel__badge">API + persistence</span>
+    </div>
+    <div class="architecture-flow">
+      <article><span>01</span><strong>Alpine.js frontend</strong><p>The Story One shell, router, and Tasks page. requester.js sends same-origin JSON requests with a 15-second deadline and checks every response.</p></article>
+      <article><span>02</span><strong>nginx</strong><p>Serves the static frontend and forwards /api/v1/ to the API, so the browser talks to a single origin.</p></article>
+      <article><span>03</span><strong>Node.js API</strong><p>A small Express service with four task operations: list, create, update, and delete. It validates every task before storing it.</p></article>
+      <article><span>04</span><strong>PostgreSQL</strong><p>Stores the tasks. A refresh, a second tab, or another visitor sees the same data.</p></article>
+    </div>
+  </section>
+
+  <section class="story-roadmap">
+    <div class="story-roadmap__intro">
+      <p class="eyebrow">The sequence</p>
+      <h3>Each next story adds one boundary.</h3>
+      <p>Story Two keeps the Story One shell and moves the task data behind an API, so the change stays easy to see.</p>
+    </div>
+    <ol class="roadmap-list">
+      <li class="roadmap-list__item"><span>01</span><div><strong><a href="/stories/story-01/#/home">Static application</a></strong><p>Navigation, page modules, hard-coded task data.</p></div></li>
+      <li class="roadmap-list__item roadmap-list__item--current"><span>02</span><div><strong>Backend and persistence</strong><p>Replace browser-only task state with an API.</p></div><em>Current</em></li>
+    </ol>
+  </section>
+</section>
+

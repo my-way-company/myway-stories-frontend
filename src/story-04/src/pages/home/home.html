@@ -1,0 +1,73 @@
+<section x-data="homePage" class="page home-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">My Way · Story Four</p>
+      <h2>Sign in, and see only your own tasks.</h2>
+    </div>
+    <a class="button button--primary" href="#/tasks">Open the task board <span>→</span></a>
+  </div>
+
+  <section class="hero-card">
+    <div class="hero-card__content">
+      <p class="eyebrow">The premise</p>
+      <h3>Signed-in users see only their own tasks.</h3>
+      <p>
+        Story Four keeps the Story Two shell, Tasks page, and request layer, and puts a Keycloak sign-in in front of a private API. The browser holds a session cookie, never an OAuth token, and every write carries a CSRF token.
+      </p>
+      <div class="hero-card__actions">
+        <button class="button button--secondary" type="button" @click="onBtnToggleArchitecture()">
+          <span x-text="showArchitecture ? 'Hide architecture' : 'Show architecture'"></span>
+        </button>
+        <span class="hero-card__note">Demo accounts: example.user1 and example.user2, both with the password example1234. Each account has its own task list.</span>
+      </div>
+    </div>
+    <div class="hero-card__number" aria-hidden="true">04</div>
+  </section>
+
+  <section class="metric-grid" aria-label="Story Four scope">
+    <article class="metric-card">
+      <span class="metric-card__value">≈ 94 KB</span>
+      <span class="metric-card__label">Application JavaScript for 2 feature pages, without comments or Alpine.js</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">100</span>
+      <span class="metric-card__label">Tasks per user. At the limit, delete a task before adding a new one.</span>
+    </article>
+    <article class="metric-card">
+      <span class="metric-card__value">1</span>
+      <span class="metric-card__label">Vendored UI dependency: Alpine.js 3.16.3, ≈ 78 KB</span>
+    </article>
+  </section>
+
+  <section class="architecture-panel" x-show="showArchitecture" x-cloak x-transition>
+    <div class="architecture-panel__header">
+      <div>
+        <p class="eyebrow">Architecture now</p>
+        <h3>The session stays on the server side; the backend sees only a verified user.</h3>
+      </div>
+      <span class="architecture-panel__badge">Sign-in + private API</span>
+    </div>
+    <div class="architecture-flow">
+      <article><span>01</span><strong>Alpine.js frontend</strong><p>Holds no OAuth token. Sends the session cookie, and a CSRF header on every write.</p></article>
+      <article><span>02</span><strong>nginx</strong><p>Checks every request to Story Four and its API before anything reaches the backend.</p></article>
+      <article><span>03</span><strong>njs · auth.js</strong><p>Our session layer: sign-in, callback, and a session check with a short introspection cache.</p></article>
+      <article><span>04</span><strong>Keycloak</strong><p>Open-source identity provider: the sign-in form, tokens, and token introspection.</p></article>
+      <article><span>05</span><strong>Node.js backend</strong><p>Trusts only the user id nginx sends and returns only that user's tasks.</p></article>
+    </div>
+  </section>
+
+  <section class="story-roadmap">
+    <div class="story-roadmap__intro">
+      <p class="eyebrow">The sequence</p>
+      <h3>Each next story adds one boundary.</h3>
+      <p>Story Four keeps everything from the earlier stories and adds sign-in and private tasks for each user.</p>
+    </div>
+    <ol class="roadmap-list">
+      <li class="roadmap-list__item"><span>01</span><div><strong><a href="/stories/story-01/#/home">Static application</a></strong><p>Navigation, page modules, hard-coded task data.</p></div></li>
+      <li class="roadmap-list__item"><span>02</span><div><strong><a href="/stories/story-02/#/home">Backend and persistence</a></strong><p>Replace browser-only task state with an API.</p></div></li>
+      <li class="roadmap-list__item"><span>03</span><div><strong><a href="https://my-way.company/blog/blog-03.html" target="_blank" rel="noopener">Backend internals</a></strong><p>Article only: four dependencies and the app-core split.</p></div></li>
+      <li class="roadmap-list__item roadmap-list__item--current"><span>04</span><div><strong>Sign-in and private tasks</strong><p>A Keycloak session at nginx and a private API for each user.</p></div><em>Current</em></li>
+    </ol>
+  </section>
+</section>
+
